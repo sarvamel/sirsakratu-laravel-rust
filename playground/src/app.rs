@@ -1,12 +1,12 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
-use sirsakratu_laravel::SirsakRatuServiceProvider;
+use sirsakratu_laravel::SirsakratuServiceProvider;
 
 pub(crate) fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_providers(|providers| {
-            providers.add(SirsakRatuServiceProvider);
+            providers.add(SirsakratuServiceProvider);
         })
         .with_routing(|routing, _| {
             routing.web(|route| {

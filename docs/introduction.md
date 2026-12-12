@@ -4,16 +4,16 @@
 dan pembayaran untuk aplikasi Laravel for Rust. Package ini mengonversi satuan lewat
 `sawomatang` dan menulis stok diterima lewat `jambubiji`.
 
-Provider `SirsakRatuServiceProvider` mendaftarkan migrasi package. Daftarkan provider
+Provider `SirsakratuServiceProvider` mendaftarkan migrasi package. Daftarkan provider
 di aplikasi:
 
 ```rust
 use laravel::Application;
-use sirsakratu_laravel::SirsakRatuServiceProvider;
+use sirsakratu_laravel::SirsakratuServiceProvider;
 
 let app = Application::configure()
     .with_providers(|providers| {
-        providers.add(SirsakRatuServiceProvider);
+        providers.add(SirsakratuServiceProvider);
     })
     .create();
 ```
