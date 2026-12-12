@@ -79,7 +79,7 @@ impl BillStatus {
 }
 
 /// An order sent to a supplier.
-#[model(table = "sirsak_purchase_orders")]
+#[model(table = "sirsakratu_purchase_orders")]
 pub struct PurchaseOrder {
     /// The primary key.
     pub id: i64,
@@ -107,7 +107,7 @@ pub struct PurchaseOrder {
 }
 
 /// One item ordered from a supplier.
-#[model(table = "sirsak_po_lines")]
+#[model(table = "sirsakratu_po_lines")]
 pub struct PurchaseOrderLine {
     /// The primary key.
     pub id: i64,
@@ -133,7 +133,7 @@ pub struct PurchaseOrderLine {
 }
 
 /// Goods that arrived against a purchase order.
-#[model(table = "sirsak_receipts")]
+#[model(table = "sirsakratu_receipts")]
 pub struct Receipt {
     /// The primary key.
     pub id: i64,
@@ -157,7 +157,7 @@ pub struct Receipt {
 }
 
 /// One line of an arriving delivery.
-#[model(table = "sirsak_receipt_lines")]
+#[model(table = "sirsakratu_receipt_lines")]
 pub struct ReceiptLine {
     /// The primary key.
     pub id: i64,
@@ -184,7 +184,7 @@ pub struct ReceiptLine {
 }
 
 /// A supplier invoice.
-#[model(table = "sirsak_bills")]
+#[model(table = "sirsakratu_bills")]
 pub struct Bill {
     /// The primary key.
     pub id: i64,
@@ -210,7 +210,7 @@ pub struct Bill {
 }
 
 /// One payment against a bill.
-#[model(table = "sirsak_bill_payments")]
+#[model(table = "sirsakratu_bill_payments")]
 pub struct BillPayment {
     /// The primary key.
     pub id: i64,

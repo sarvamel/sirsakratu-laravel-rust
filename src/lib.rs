@@ -1,8 +1,8 @@
 //! Purchase orders, receipts, bills, and payments for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! Purchase orders live in `sirsak_purchase_orders` and `sirsak_po_lines`,
-//! deliveries in `sirsak_receipts` and `sirsak_receipt_lines`, and supplier
-//! invoices in `sirsak_bills` and `sirsak_bill_payments`. [`Procurement`]
+//! Purchase orders live in `sirsakratu_purchase_orders` and `sirsakratu_po_lines`,
+//! deliveries in `sirsakratu_receipts` and `sirsakratu_receipt_lines`, and supplier
+//! invoices in `sirsakratu_bills` and `sirsakratu_bill_payments`. [`Procurement`]
 //! converts quantities through `sawomatang` and writes received stock through
 //! `jambubiji`.
 //!

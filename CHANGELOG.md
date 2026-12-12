@@ -8,9 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Purchase orders in `sirsak_purchase_orders` and lines in `sirsak_po_lines`.
-- Receipts in `sirsak_receipts` and lines in `sirsak_receipt_lines`.
-- Bills in `sirsak_bills` and payments in `sirsak_bill_payments`.
+- Purchase orders in `sirsakratu_purchase_orders` and lines in `sirsakratu_po_lines`.
+- Receipts in `sirsakratu_receipts` and lines in `sirsakratu_receipt_lines`.
+- Bills in `sirsakratu_bills` and payments in `sirsakratu_bill_payments`.
 - `Procurement::create_po`, `order`, `receive`, `create_bill`, and `pay_bill`.
 - Base-unit conversion through `sawomatang` and `receive` movements through
   `jambubiji`.

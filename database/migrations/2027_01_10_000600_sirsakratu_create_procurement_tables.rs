@@ -3,7 +3,7 @@ use laravel::db::Transaction;
 /// Create the purchase, receipt, and bill tables.
 pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
-        .create("sirsak_purchase_orders", |table| {
+        .create("sirsakratu_purchase_orders", |table| {
             table.id();
             table.string("key").length(191).unique();
             table.big_integer("supplier_contact_id");
@@ -20,11 +20,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("sirsak_po_lines", |table| {
+        .create("sirsakratu_po_lines", |table| {
             table.id();
             table
                 .foreign_id("po_id")
-                .references("sirsak_purchase_orders")
+                .references("sirsakratu_purchase_orders")
                 .cascade_on_delete();
             table.big_integer("item_id");
             table.big_integer("quantity");
@@ -40,12 +40,12 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("sirsak_receipts", |table| {
+        .create("sirsakratu_receipts", |table| {
             table.id();
             table.string("key").length(191).unique();
             table
                 .foreign_id("po_id")
-                .references("sirsak_purchase_orders")
+                .references("sirsakratu_purchase_orders")
                 .cascade_on_delete();
             table.string("outlet_key").length(191);
             table.timestamp("received_at");
@@ -58,11 +58,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("sirsak_receipt_lines", |table| {
+        .create("sirsakratu_receipt_lines", |table| {
             table.id();
             table
                 .foreign_id("receipt_id")
-                .references("sirsak_receipts")
+                .references("sirsakratu_receipts")
                 .cascade_on_delete();
             table.big_integer("po_line_id");
             table.big_integer("item_id");
@@ -80,7 +80,7 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("sirsak_bills", |table| {
+        .create("sirsakratu_bills", |table| {
             table.id();
             table.string("key").length(191).unique();
             table.big_integer("supplier_contact_id");
@@ -97,11 +97,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("sirsak_bill_payments", |table| {
+        .create("sirsakratu_bill_payments", |table| {
             table.id();
             table
                 .foreign_id("bill_id")
-                .references("sirsak_bills")
+                .references("sirsakratu_bills")
                 .cascade_on_delete();
             table.big_integer("amount");
             table.timestamp("paid_at");
