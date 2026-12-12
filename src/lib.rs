@@ -8,11 +8,11 @@
 //!
 //! ```no_run
 //! use laravel::Application;
-//! use sirsakratu_laravel::SirsakRatuServiceProvider;
+//! use sirsakratu_laravel::SirsakratuServiceProvider;
 //!
 //! let _app = Application::configure()
 //!     .with_providers(|providers| {
-//!         providers.add(SirsakRatuServiceProvider);
+//!         providers.add(SirsakratuServiceProvider);
 //!     })
 //!     .create();
 //! ```
@@ -28,6 +28,6 @@ pub use models::{
     Bill, BillPayment, BillStatus, PurchaseOrder, PurchaseOrderLine, PurchaseOrderStatus, Receipt, ReceiptLine,
     ReceiptStatus,
 };
-pub use provider::SirsakRatuServiceProvider;
+pub use provider::SirsakratuServiceProvider;
 pub use services::procurement::Procurement;
 pub use support::{NewBill, NewPurchaseOrder, NewPurchaseOrderLine, NewReceipt, NewReceiptLine, ReceiptResult};
