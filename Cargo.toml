@@ -42,11 +42,11 @@ workspace = true
 laravel-rust = { version = "0.3.0", default-features = false, features = ["database"] }
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
-salakbali-laravel = { path = "../salakbali-laravel-rust" }
-nanasmadu-laravel = { path = "../nanasmadu-laravel-rust" }
-sawomatang-laravel = { path = "../sawomatang-laravel-rust" }
-dukupalembang-laravel = { path = "../dukupalembang-laravel-rust" }
-jambubiji-laravel = { path = "../jambubiji-laravel-rust" }
+salakbali-laravel = "0.1.0"
+nanasmadu-laravel = "0.1.0"
+sawomatang-laravel = "0.1.0"
+dukupalembang-laravel = "0.1.0"
+jambubiji-laravel = "0.1.0"
 
 # Applications choose their own driver. These features only let this crate
 # build on its own, for `cargo publish` and docs.rs.
