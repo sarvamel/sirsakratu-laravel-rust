@@ -338,3 +338,106 @@ async fn bill_currency_must_match_the_purchase_order(_app: Application) -> larav
 
     Ok(())
 }
+
+#[laravel::test(app = common::create)]
+async fn cancels_a_draft_purchase_order(_app: Application) -> laravel::Result<()> {
+    let item_id = beans().await;
+    let order = procurement()
+        .create_po(
+            NewPurchaseOrder::new("po-1", supplier().await, STORE, "IDR")
+                .line(NewPurchaseOrderLine::new(item_id, 10, "kg", 120_000)),
+        )
+        .await?;
+
+    let cancelled = procurement().cancel_po(order.id).await?;
+
+    assert_eq!(cancelled.status, PurchaseOrderStatus::Cancelled);
+    assert!(cancelled.ordered_at.is_none());
+
+    let again = procurement().cancel_po(order.id).await?;
+    assert_eq!(again.status, PurchaseOrderStatus::Cancelled);
+
+    let line_id = procurement().po_lines(order.id).await?[0].id;
+    let error = procurement()
+        .receive(receipt("receipt-1", order.id, line_id, 1_000, 0))
+        .await
+        .unwrap_err();
+
+    assert!(matches!(error, SirsakError::InvalidPurchaseOrderStatus { .. }));
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn cancels_an_ordered_purchase_order(_app: Application) -> laravel::Result<()> {
+    let po_id = ordered_po("po-1", beans().await).await;
+
+    let cancelled = procurement().cancel_po(po_id).await?;
+
+    assert_eq!(cancelled.status, PurchaseOrderStatus::Cancelled);
+    assert!(cancelled.ordered_at.is_some());
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn refuses_to_cancel_after_a_delivery(_app: Application) -> laravel::Result<()> {
+    let item_id = beans().await;
+    let po_id = ordered_po("po-1", item_id).await;
+    let line_id = procurement().po_lines(po_id).await?[0].id;
+
+    procurement()
+        .receive(receipt("receipt-1", po_id, line_id, 4_000, 0))
+        .await?;
+
+    let error = procurement().cancel_po(po_id).await.unwrap_err();
+
+    assert!(matches!(error, SirsakError::InvalidPurchaseOrderStatus { .. }));
+
+    let stored = procurement().find_po(po_id).await?.expect("po");
+
+    assert_eq!(stored.status, PurchaseOrderStatus::Partial);
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn voids_an_open_bill(_app: Application) -> laravel::Result<()> {
+    let due: Timestamp = laravel::now().into();
+    let bill = procurement()
+        .create_bill(NewBill::new("bill-1", supplier().await, 1_000, "IDR", due))
+        .await?;
+
+    let voided = procurement().void_bill(bill.id).await?;
+
+    assert_eq!(voided.status, BillStatus::Void);
+
+    let again = procurement().void_bill(bill.id).await?;
+    assert_eq!(again.status, BillStatus::Void);
+
+    let error = procurement().pay_bill(bill.id, 1, None).await.unwrap_err();
+
+    assert!(matches!(error, SirsakError::BillNotPayable { .. }));
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn refuses_to_void_a_bill_with_a_payment(_app: Application) -> laravel::Result<()> {
+    let due: Timestamp = laravel::now().into();
+    let bill = procurement()
+        .create_bill(NewBill::new("bill-1", supplier().await, 10_000, "IDR", due))
+        .await?;
+
+    procurement().pay_bill(bill.id, 4_000, Some("transfer-1")).await?;
+
+    let error = procurement().void_bill(bill.id).await.unwrap_err();
+
+    assert!(matches!(error, SirsakError::BillNotVoidable { .. }));
+
+    let stored = procurement().find_bill(bill.id).await?.expect("bill");
+
+    assert_eq!(stored.status, BillStatus::Partial);
+
+    Ok(())
+}
