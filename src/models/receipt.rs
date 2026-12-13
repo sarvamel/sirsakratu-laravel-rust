@@ -4,11 +4,13 @@ use laravel::time::Timestamp;
 use serde::{Deserialize, Serialize};
 
 /// Whether a receipt has changed stock.
+///
+/// Receiving posts in one transaction, so every stored receipt is `Posted`.
+/// The column stays for rows written before that was the only state and for a
+/// future draft-then-post flow.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
 #[serde(rename_all = "snake_case")]
 pub enum ReceiptStatus {
-    /// Recorded but not posted.
-    Draft,
     /// Posted and its movements are written.
     Posted,
 }
@@ -17,7 +19,6 @@ impl ReceiptStatus {
     /// The name stored in the `status` column.
     pub const fn as_str(self) -> &'static str {
         match self {
-            Self::Draft => "draft",
             Self::Posted => "posted",
         }
     }
