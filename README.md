@@ -45,9 +45,11 @@ cargo clippy -p sirsakratu-laravel --all-targets --features sqlite -- -D warning
 
 ## Instalasi
 
-Selama package belum dipublikasikan, gunakan path dependency ke direktori sibling:
+Crate tersedia di crates.io:
 
 ```toml
 [dependencies]
-sirsakratu-laravel = { path = "../sirsakratu-laravel-rust" }
+sirsakratu-laravel = "0.1"
 ```
+
+Daftarkan `SirsakratuServiceProvider`; lihat `docs/installation.md` untuk langkah lengkap.
