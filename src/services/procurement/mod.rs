@@ -9,8 +9,8 @@ mod pay_bill;
 mod receive;
 mod void_bill;
 
-use nanasmadu_laravel::Item;
-use salakbali_laravel::{Contact, ContactKind};
+use nanasmadu_laravel::{Catalog, Item, ItemId};
+use salakbali_laravel::{Contact, ContactId, ContactKind, Contacts};
 use sawomatang_laravel::{Quantity, Rounding, UnitCode, UnitRegistry};
 
 use crate::error::{SirsakError, SirsakResult};
@@ -28,18 +28,18 @@ impl Procurement {
 }
 
 pub(crate) async fn item(item_id: i64) -> SirsakResult<Item> {
-    Item::query()
-        .filter(Item::id.eq(item_id))
-        .first()
-        .await?
+    Catalog::new()
+        .find_item_by_id(ItemId::new(item_id))
+        .await
+        .map_err(|error| SirsakError::Database(error.into()))?
         .ok_or(SirsakError::ItemNotFound(item_id))
 }
 
 pub(crate) async fn supplier(contact_id: i64) -> SirsakResult<Contact> {
-    let contact = Contact::query()
-        .filter(Contact::id.eq(contact_id))
-        .first()
-        .await?
+    let contact = Contacts::new()
+        .find_by_id(ContactId::new(contact_id))
+        .await
+        .map_err(|error| SirsakError::Database(error.into()))?
         .ok_or(SirsakError::ContactNotFound(contact_id))?;
 
     if contact.kind != ContactKind::Supplier {
