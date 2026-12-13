@@ -110,6 +110,14 @@ pub enum SirsakError {
         /// The current status.
         status: String,
     },
+    /// The bill is not open, so it cannot be voided.
+    #[error("bill {id} is {status} and cannot be voided")]
+    BillNotVoidable {
+        /// The bill ID.
+        id: i64,
+        /// The current status.
+        status: String,
+    },
     /// A payment exceeds the bill's remaining amount.
     #[error("payment {amount} exceeds the remaining {remaining}")]
     Overpayment {

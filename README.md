@@ -19,6 +19,9 @@ pembayaran.
 
 - Purchase order dimulai `draft`; `order` memindahkannya ke `ordered` dan mengisi
   `ordered_at`. Memesan ulang PO yang sudah `ordered` mengembalikan PO yang sama.
+- `cancel_po` membatalkan PO `draft` atau `ordered`. PO yang sudah `partial` atau
+  `received` tidak bisa dibatalkan; membatalkan PO yang sudah `cancelled`
+  mengembalikan PO yang sama.
 - Hanya PO `ordered` atau `partial` yang bisa diterima.
 - Kuantitas PO dikonversi ke satuan dasar item lewat `sawomatang` sebelum dibandingkan
   dengan `received_quantity`.
@@ -34,6 +37,8 @@ pembayaran.
   memindahkan stok lagi.
 - Bill hanya bisa dibayar saat `open` atau `partial`; pembayaran tidak boleh melebihi
   sisa tagihan. Status menjadi `paid` saat lunas dan `partial` saat sebagian.
+- `void_bill` membatalkan bill `open` yang belum punya pembayaran. Bill `partial`
+  atau `paid` tidak bisa di-void karena pembayaran tidak dibalik otomatis.
 - Bill yang menunjuk PO harus memakai supplier dan mata uang PO tersebut.
 
 ## Test
