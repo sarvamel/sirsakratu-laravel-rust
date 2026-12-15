@@ -8,7 +8,7 @@ unit through `sawomatang`, and posts accepted stock through `jambubiji`.
 - Crate: `sirsakratu-laravel` (library `sirsakratu_laravel`)
 - Provider: `SirsakratuServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
-- Version: `0.1.1` at commit `6b120a6`
+- Version: `0.1.8` at commit `6b120a6`
 
 ## What it owns
 
@@ -233,7 +233,7 @@ Match on the variants you handle; the message text is not a contract.
 | A bill is not created by receiving | The application creates it separately | `src/services/procurement/create_bill.rs:14-50` |
 | A reference longer than 255 bytes returns `InvalidKey` | The variant names a key, not a reference | `src/support/normalize_reference.rs:15-19` |
 | The currency exponent is discarded | Only the three-letter code is stored | `src/support/normalize_currency.rs:5-12` |
-| `CHANGELOG.md` stops at `0.1.0` | Do not infer `0.1.1` changes from it | `CHANGELOG.md:7-18` |
+| `CHANGELOG.md` has no `0.1.1` entry | Do not infer `0.1.1` changes from it | `CHANGELOG.md:7-18` |
 | `build.rs` watches `tests/database/migrations` | The path is absent; the watch is a no-op | `build.rs:1-7` |
 | There are no events | Callers cannot subscribe to a procurement transition | `src/lib.rs:20-33` |
 
@@ -263,11 +263,11 @@ are clean.
 | Rust | 1.99 or newer |
 | Edition | 2024 |
 | `laravel-rust` | 0.3.0 |
-| `salakbali-laravel` | 0.1.0 |
-| `nanasmadu-laravel` | 0.1.0 |
-| `sawomatang-laravel` | 0.1.0 |
-| `dukupalembang-laravel` | 0.1.0 |
-| `jambubiji-laravel` | 0.1.0 |
+| `salakbali-laravel` | 0.1.8 |
+| `nanasmadu-laravel` | 0.1.8 |
+| `sawomatang-laravel` | 0.1.8 |
+| `dukupalembang-laravel` | 0.1.8 |
+| `jambubiji-laravel` | 0.1.8 |
 | Drivers | `sqlite`, `postgres`, `mysql` |
 
 CI runs the suite on SQLite, PostgreSQL 18, MySQL 8.4, the playground, Rust 1.99, and the package

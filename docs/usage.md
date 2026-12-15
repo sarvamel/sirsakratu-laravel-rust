@@ -1,6 +1,6 @@
 # Usage
 
-This page walks through every operation in `sirsakratu-laravel` `0.1.1`, then assembles them into
+This page walks through every operation in `sirsakratu-laravel` `0.1.8`, then assembles them into
 one purchase from ordering to payment. Each snippet is an independent example that assumes a
 freshly ordered purchase order and a fresh receipt key unless it says otherwise; the complete
 purchase at the end runs the calls in one sequence.

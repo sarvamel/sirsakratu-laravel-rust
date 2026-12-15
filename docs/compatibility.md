@@ -1,18 +1,18 @@
 # Compatibility
 
-Version, feature, database, and drift reference for `sirsakratu-laravel` `0.1.1` at commit
+Version, feature, database, and drift reference for `sirsakratu-laravel` `0.1.8` at commit
 `6b120a6`. No git tag exists, so the commit is the anchor.
 
 ## Supported versions
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Package | `0.1.1` | `Cargo.toml:1-5` |
+| Package | `0.1.8` | `Cargo.toml:1-5` |
 | Rust | 1.99 or newer | `Cargo.toml:1-5` |
 | Edition | 2024 | `Cargo.toml:1-5` |
 | Framework | `laravel-rust` 0.3.0 | `Cargo.toml:42-42` |
 
-Only `0.1.1` was analyzed. No claim is made for `0.1.0`.
+Only `0.1.8` was analyzed. No claim is made for `0.1.0`.
 
 ## Features
 
@@ -30,11 +30,11 @@ through a feature. Enable one driver in the application.
 
 | Dependency | Version | Role |
 | --- | --- | --- |
-| `salakbali-laravel` | 0.1.0 | Supplier contacts |
-| `nanasmadu-laravel` | 0.1.0 | Items and base units |
-| `sawomatang-laravel` | 0.1.0 | Unit registry and conversion |
-| `dukupalembang-laravel` | 0.1.0 | Currency validation |
-| `jambubiji-laravel` | 0.1.0 | Stock ledger |
+| `salakbali-laravel` | 0.1.8 | Supplier contacts |
+| `nanasmadu-laravel` | 0.1.8 | Items and base units |
+| `sawomatang-laravel` | 0.1.8 | Unit registry and conversion |
+| `dukupalembang-laravel` | 0.1.8 | Currency validation |
+| `jambubiji-laravel` | 0.1.8 | Stock ledger |
 | `serde` | 1 | Model derives |
 | `thiserror` | 2 | Error derive |
 
@@ -43,11 +43,11 @@ Resolved versions in `Cargo.lock`:
 | Crate | Version | Lock lines |
 | --- | --- | --- |
 | `laravel-rust` | 0.3.0 | `Cargo.lock:1705-1708` |
-| `salakbali-laravel` | 0.1.0 | `Cargo.lock:3138-3141` |
-| `nanasmadu-laravel` | 0.1.0 | `Cargo.lock:2562-2565` |
-| `sawomatang-laravel` | 0.1.0 | `Cargo.lock:3164-3167` |
-| `dukupalembang-laravel` | 0.1.0 | `Cargo.lock:807-810` |
-| `jambubiji-laravel` | 0.1.0 | `Cargo.lock:1520-1523` |
+| `salakbali-laravel` | 0.1.8 | `Cargo.lock:3138-3141` |
+| `nanasmadu-laravel` | 0.1.8 | `Cargo.lock:2562-2565` |
+| `sawomatang-laravel` | 0.1.8 | `Cargo.lock:3164-3167` |
+| `dukupalembang-laravel` | 0.1.8 | `Cargo.lock:807-810` |
+| `jambubiji-laravel` | 0.1.8 | `Cargo.lock:1520-1523` |
 | `serde` | 1.0.230 | `Cargo.lock:3216-3219` |
 | `thiserror` | 2.0.21 | `Cargo.lock:3560-3563` |
 
@@ -104,9 +104,9 @@ filter by `Contact.active`. The item lookup returns `Option`; the package maps `
 
 ## Version notes
 
-`CHANGELOG.md` ends at `0.1.0` dated 2026-12-11 (`CHANGELOG.md:7-18`). The crate is `0.1.1`,
-released by commit `029f931`, which changes only `Cargo.toml`; `812839e` updates `Cargo.lock`
-(`git show --stat 029f931`, `git show --stat 812839e`).
+`CHANGELOG.md` records `0.1.8` and `0.1.0`; it has no `0.1.1` entry (`CHANGELOG.md:7-18`). The
+crate is `0.1.8`. The `0.1.1` release commit `029f931` changed only `Cargo.toml`; `812839e`
+updated `Cargo.lock` (`git show --stat 029f931`, `git show --stat 812839e`).
 
 Changes after the `0.1.0` changelog entry, from `git log --oneline`:
 
@@ -137,7 +137,7 @@ procurement tables and receipts). The merge commits are not listed.
 | D-009 | There is no receipt, bill, or payment reversal | A paid bill and a posted receipt are final | `src/services/procurement/void_bill.rs:14-53` |
 | D-010 | A reference longer than 255 bytes returns `InvalidKey` | The variant names a key, not a reference | `src/support/normalize_reference.rs:15-19` |
 | D-011 | The currency exponent is discarded | Only the three-letter code is stored | `src/support/normalize_currency.rs:5-12` |
-| D-012 | `CHANGELOG.md` stops at `0.1.0` | Do not infer `0.1.1` changes from it | `CHANGELOG.md:7-18` |
+| D-012 | `CHANGELOG.md` has no `0.1.1` entry | Do not infer `0.1.1` changes from it | `CHANGELOG.md:7-18` |
 | D-013 | `build.rs` watches `tests/database/migrations` | The path is absent; the watch is a no-op | `build.rs:1-7` |
 | D-014 | There are no events and no typed-ID integration surface | Consumers poll and store raw `i64` IDs | `src/lib.rs:20-33` |
 | D-015 | `create_po` checks the supplier before the empty-line check | A bad supplier masks `EmptyPurchaseOrder` | `src/services/procurement/create_po.rs:16-20` |
