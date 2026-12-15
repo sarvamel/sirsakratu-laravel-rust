@@ -2,7 +2,7 @@
 
 Every fallible call returns `SirsakResult<T>`, which is `Result<T, SirsakError>`
 ([`src/error.rs:1-2`](../src/error.rs#L1-L2)). This page lists the 25 variants, the paths that
-raise them, and the recovery that works at version `0.1.1`.
+raise them, and the recovery that works at version `0.1.8`.
 
 ## Variants
 

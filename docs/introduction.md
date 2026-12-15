@@ -6,7 +6,7 @@ suppliers through `salakbali-laravel`, checks items through `nanasmadu-laravel`,
 accepted stock through `jambubiji-laravel`. It does not own contacts, items, units, or the stock
 ledger.
 
-Package `sirsakratu-laravel` `0.1.1` (commit `6b120a6`, no tag), Rust `1.99`, analyzed
+Package `sirsakratu-laravel` `0.1.8` (commit `6b120a6`, no tag), Rust `1.99`, analyzed
 `2026-12-14`.
 
 ## Who this is for
