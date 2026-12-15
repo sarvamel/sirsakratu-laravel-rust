@@ -1,6 +1,6 @@
 [package]
 name = "sirsakratu-laravel"
-version = "0.1.1"
+version = "0.1.8"
 edition = "2024"
 rust-version = "1.99"
 description = "Purchase orders, receipts, bills, and supplier payments for Laravel for Rust."
@@ -42,11 +42,11 @@ workspace = true
 laravel-rust = { version = "0.3.0", default-features = false, features = ["database"] }
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
-salakbali-laravel = "0.1.0"
-nanasmadu-laravel = "0.1.0"
-sawomatang-laravel = "0.1.0"
-dukupalembang-laravel = "0.1.0"
-jambubiji-laravel = "0.1.0"
+salakbali-laravel = "0.1.8"
+nanasmadu-laravel = "0.1.8"
+sawomatang-laravel = "0.1.8"
+dukupalembang-laravel = "0.1.8"
+jambubiji-laravel = "0.1.8"
 
 # Applications choose their own driver. These features only let this crate
 # build on its own, for `cargo publish` and docs.rs.
